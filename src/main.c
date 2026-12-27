@@ -67,6 +67,9 @@ int main(void)
     bubble_sort_early(early_scores, n,
                       &early_rounds, &early_comparisons, &early_swaps);
 
+    printf("\n排序前:");
+    for (i = 0; i < n; i++)
+        printf(" %d", scores[i]);
     printf("\n排序後(小到大):");
     for (i = 0; i < n; i++)
         printf(" %d", normal_scores[i]);

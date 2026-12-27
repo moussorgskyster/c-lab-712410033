@@ -46,14 +46,37 @@ char grade_letter(int score)
 /* ===== Level 3:陣列 + 傳址 ===== */
 int count_pass(int a[], int n)
 {
-    
+    int i;
+    int count = 0;
 
-    return ;
+    for (i = 0; i < n; i++) {
+        if (a[i] >= 60) {
+            count++;
+        }
+    }
+
+    return count;
 }
 
 void min_max(int a[], int n, int *min, int *max)
 {
-    
+    int i;
+
+    if (n <= 0) {
+        return;
+    }
+
+    *min = a[0];
+    *max = a[0];
+
+    for (i = 1; i < n; i++) {
+        if (a[i] < *min) {
+            *min = a[i];
+        }
+        if (a[i] > *max) {
+            *max = a[i];
+        }
+    }
 }
 
 /* ===== Level 4:傳值 vs 傳址 ===== */

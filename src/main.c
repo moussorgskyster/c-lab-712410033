@@ -38,9 +38,14 @@ int main(void)
     for (i = 0; i < n; i++)
         printf("%4d  %4d    %c\n", i + 1, scores[i], grade_letter(scores[i]));
 
+    printf("\n將原始分數開根號乘以十調分後:");
+    for (i = 0; i < n; i++)
+        printf(" %d", curve(scores[i]));
+    printf("\n\n");
+
     /* 傳值 vs 傳址 觀念實驗 */
     int x = scores[0], y = scores[n - 1];
-    printf("\n[實驗] 原本      x=%d, y=%d\n", x, y);
+    printf("[實驗] 原本      x=%d, y=%d\n", x, y);
     swap_by_value(x, y);
     printf("[實驗] 傳值交換後 x=%d, y=%d\n", x, y);
     swap(&x, &y);
@@ -51,11 +56,6 @@ int main(void)
     printf("排序後(小到大):");
     for (i = 0; i < n; i++)
         printf(" %d", scores[i]);
-    printf("\n");
-
-    printf("調分後:");
-    for (i = 0; i < n; i++)
-        printf(" %d", curve(scores[i]));
     printf("\n");
 
     return 0;

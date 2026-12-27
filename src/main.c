@@ -52,5 +52,10 @@ int main(void)
         printf(" %d", scores[i]);
     printf("\n");
 
+    printf("調分後:");
+    for (i = 0; i < n; i++)
+        printf(" %d", curve(scores[i]));
+    printf("\n");
+
     return 0;
 }

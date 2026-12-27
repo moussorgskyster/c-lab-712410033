@@ -9,7 +9,7 @@
 int main(void)
 {
     int scores[MAX_N];
-    int n, i;
+    int n, i, swaps;
 
     printf("作者:%s\n", AUTHOR);
 
@@ -46,8 +46,9 @@ int main(void)
     swap(&x, &y);
     printf("[實驗] 傳址交換後 x=%d, y=%d\n", x, y);
 
-    bubble_sort(scores, n);
-    printf("\n排序後(小到大):");
+    bubble_sort_count(scores, n, &swaps);
+    printf("\n總共交換次數:%d\n", swaps);
+    printf("排序後(小到大):");
     for (i = 0; i < n; i++)
         printf(" %d", scores[i]);
     printf("\n");

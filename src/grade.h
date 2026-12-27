@@ -30,5 +30,6 @@ void swap(int *x, int *y);         /* 傳址:真的交換呼叫端的變數 */
 
 /* Level 5 泡沫排序(由小到大),必須使用 swap() */
 void bubble_sort(int a[], int n);
+void bubble_sort_count(int a[], int n, int *swaps);
 
 #endif

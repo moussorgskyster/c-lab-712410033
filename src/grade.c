@@ -8,16 +8,23 @@
 /* ===== Level 1:運算 + 迴圈 ===== */
 int sum_scores(int a[], int n)
 {
-    
+    int i;
+    int sum = 0;
 
-    return ;
+    for (i = 0; i < n; i++) {
+        sum += a[i];
+    }
+
+    return sum;
 }
 
 double average(int sum, int n)
 {
-    
+    if (n == 0) {
+        return 0.0;
+    }
 
-    return ;
+    return (double)sum / n;
 }
 
 /* ===== Level 2:分支 ===== */

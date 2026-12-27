@@ -9,7 +9,11 @@
 int main(void)
 {
     int scores[MAX_N];
-    int n, i, swaps;
+    int normal_scores[MAX_N];
+    int early_scores[MAX_N];
+    int n, i;
+    int normal_rounds, normal_comparisons, normal_swaps;
+    int early_rounds, early_comparisons, early_swaps;
 
     printf("作者:%s\n", AUTHOR);
 
@@ -54,12 +58,25 @@ int main(void)
     swap(&x, &y);
     printf("[實驗] 傳址交換後 x=%d, y=%d\n", x, y);
 
-    bubble_sort_count(scores, n, &swaps);
-    printf("\n總共交換次數:%d\n", swaps);
-    printf("排序後(小到大):");
+    for (i = 0; i < n; i++) {
+        normal_scores[i] = scores[i];
+        early_scores[i] = scores[i];
+    }
+    bubble_sort_stats(normal_scores, n, 0,
+                      &normal_rounds, &normal_comparisons, &normal_swaps);
+    bubble_sort_early(early_scores, n,
+                      &early_rounds, &early_comparisons, &early_swaps);
+
+    printf("\n排序後(小到大):");
     for (i = 0; i < n; i++)
-        printf(" %d", scores[i]);
+        printf(" %d", normal_scores[i]);
     printf("\n");
+    printf("未提早結束的泡沫排序總共進行了 %d 輪\n", normal_rounds);
+    printf("未提早結束的泡沫排序總共比較了 %d 次\n", normal_comparisons);
+    printf("未提早結束的泡沫排序總共交換了 %d 次\n", normal_swaps);
+    printf("提早結束的泡沫排序總共進行了 %d 輪\n", early_rounds);
+    printf("提早結束的泡沫排序總共比較了 %d 次\n", early_comparisons);
+    printf("提早結束的泡沫排序總共交換了 %d 次\n", early_swaps);
 
     return 0;
 }

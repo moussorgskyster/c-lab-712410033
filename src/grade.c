@@ -113,16 +113,44 @@ void bubble_sort(int a[], int n)
 
 void bubble_sort_count(int a[], int n, int *swaps)
 {
+    int rounds;
+    int comparisons;
+
+    bubble_sort_stats(a, n, 0, &rounds, &comparisons, swaps);
+}
+
+void bubble_sort_stats(int a[], int n, int early_exit,
+                       int *rounds, int *comparisons, int *swaps)
+{
     int i;
     int j;
+    int swapped;
 
+    *rounds = 0;
+    *comparisons = 0;
     *swaps = 0;
+
     for (i = 0; i < n - 1; i++) {
+        swapped = 0;
+        (*rounds)++;
+
         for (j = 0; j < n - i - 1; j++) {
+            (*comparisons)++;
             if (a[j] > a[j + 1]) {
                 swap(&a[j], &a[j + 1]);
+                swapped = 1;
                 (*swaps)++;
             }
         }
+
+        if (early_exit && swapped == 0) {
+            break;
+        }
     }
+}
+
+void bubble_sort_early(int a[], int n,
+                       int *rounds, int *comparisons, int *swaps)
+{
+    bubble_sort_stats(a, n, 1, rounds, comparisons, swaps);
 }

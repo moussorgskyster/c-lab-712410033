@@ -84,12 +84,16 @@ void swap_by_value(int x, int y)
 {
     /* 這個函式「故意」用傳值,已經寫好,不要改。
      * 執行程式後觀察:呼叫它之後,main 裡的變數有沒有被交換? */
-    
+    int temp = x;
+    x = y;
+    y = temp;
 }
 
 void swap(int *x, int *y)
 {
-    
+    int temp = *x;
+    *x = *y;
+    *y = temp;
 }
 
 /* ===== Level 5:泡沫排序 ===== */

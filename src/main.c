@@ -38,6 +38,9 @@ int main(void)
     for (i = 0; i < n; i++)
         printf("%4d  %4d    %c\n", i + 1, scores[i], grade_letter(scores[i]));
 
+    printf("\n原始分數為:");
+    for (i = 0; i < n; i++)
+        printf(" %d", scores[i]);
     printf("\n將原始分數開根號乘以十調分後:");
     for (i = 0; i < n; i++)
         printf(" %d", curve(scores[i]));

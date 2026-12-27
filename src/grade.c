@@ -30,6 +30,7 @@ double average(int sum, int n)
 
 int curve(int score)
 {
+    /* sqrt 的輸入與結果都使用浮點數運算 */
     return (int)(sqrt((double)score) * 10);
 }
 

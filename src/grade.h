@@ -12,7 +12,7 @@ int sum_scores(int a[], int n);
 /* Level 1 運算:回傳平均(注意整數除法!) */
 double average(int sum, int n);
 
-/* 調分:回傳 sqrt(score) * 10 的整數結果 */
+/* 調分:回傳將原始分數開根號乘以十後的整數結果 */
 int curve(int score);
 
 /* Level 2 分支:90↑ A, 80↑ B, 70↑ C, 60↑ D, 其餘 F */

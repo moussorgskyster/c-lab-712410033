@@ -4,7 +4,7 @@
 > 課堂上老師會隨機指一行程式請你解釋——說不出來的那一關不計分。
 
 ## 使用的 AI 工具
-- 例:GitHub Copilot / ChatGPT / Claude / Gemini
+GitHub Copilot
 
 ---
 
@@ -12,7 +12,9 @@
 - **關卡**:L1 sum_scores / average
 - **我的 Prompt**:
   ```
-  (貼上你對 AI 說的話)
+  我在學 C 語言，請幫我修改 sum_scores 和 average 函式。n 為 0 時回傳 0.0。
+  請說明為什麼要寫(double)。
+  請不要使用C++語法。
   ```
 - **AI 給的程式有沒有直接能用?** 能 / 不能(哪裡錯?)
 - **我修改了什麼?**
